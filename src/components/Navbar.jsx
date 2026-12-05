@@ -39,7 +39,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-surface/10 px-5 md:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-surface/10 px-5 md:hidden"
           >
             {links.map(([label, href]) => (
               <li key={href} className="border-b border-surface/10 last:border-0">
