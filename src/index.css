@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (space separated RGB so Tailwind opacity utilities work).
+   Change --accent to re-theme the whole site. */
+:root {
+  --bg: 11 10 28;
+  --ink: 238 241 255;
+  --muted: 154 163 199;
+  --accent: 155 140 255;
+  --surface: 255 255 255;
+  --star: 255, 255, 255;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg font-sans text-[17px] leading-relaxed text-ink overflow-x-hidden; }
+  #root { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    background: rgb(var(--bg)); z-index: 41;
+  }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent rounded-md; }
+  h1, h2, h3 { @apply font-display font-bold; }
+}
+
+/* orbit radius: smaller on phones */
+.orbit { --z: 150px; }
+@media (min-width: 640px) { .orbit { --z: 210px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
